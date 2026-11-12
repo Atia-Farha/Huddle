@@ -1,9 +1,9 @@
 # Huddle — Product Requirements Document (PRD)
 
 **Product:** Huddle
+
 **Product Type:** Event Management & Discovery Platform
-**Document:** Non-Technical PRD
-**Target:** Beginner-friendly, MVP-focused
+
 **Technology:** HTML, CSS, Vanilla JavaScript, Django, MySQL
 
 ---
@@ -232,7 +232,6 @@ Organizers can mark custom questions as required or optional.
 - Every valid registration is automatically confirmed.
 - Registration stops when the event reaches its seat limit.
 - Registration stops after its deadline.
-- Organizers can manually close registration.
 - Attendees receive confirmation after successful registration.
 
 There is no manual registration approval or rejection process.
@@ -243,7 +242,7 @@ This is an important part of Huddle.
 
 Every valid registration is automatically accepted while registration is open and seats are available.
 
-Organizers have three ways to control when registration ends.
+Registration ends automatically when the event reaches its seat limit or registration deadline.
 
 **A. Seat limit**
 
@@ -265,24 +264,12 @@ Example:
 - Before the deadline: Registration is available if seats remain.
 - After the deadline: Registration automatically closes.
 
-**C. Manual closing**
-
-Organizers can manually close registration whenever they want.
-
-Example:
-
-An organizer has an event with a capacity of 100 people but decides to stop accepting registrations after receiving 70 applications.
-
-They can manually close registration without waiting for the capacity or deadline.
-
 **Important business rules:**
 
-- Registration closes as soon as any one of the configured closing conditions is met.
-- If no seat limit is configured, the event can accept unlimited registrations until another closing condition applies.
-- If no time limit is configured, registration remains available until another closing condition applies.
+- Registration closes when the event reaches its seat limit or registration deadline.
+- If no seat limit is configured, the event can accept unlimited registrations until the deadline.
+- If no time limit is configured, registration remains available until the event starts.
 - Once registration closes, new registrations cannot be submitted.
-- Organizers can manually reopen registration if the event has not started or been cancelled, and the other registration conditions still permit it.
-- Reopening registration must never exceed the available seat capacity.
 
 ### 4.6 Attendee Management
 
@@ -455,9 +442,7 @@ Organizers can view basic information about event performance.
 
 **Statistics include:**
 
-- Total event page visits.
 - Total registrations.
-- Total cancelled registrations.
 - Total check-ins.
 - Attendance percentage.
 
@@ -556,7 +541,6 @@ There are no Pending, Approved, Declined, or Waitlisted statuses.
 |---|---|
 | Event reaches capacity | Registration automatically closes |
 | Registration deadline passes | Registration automatically closes |
-| Organizer manually closes registration | New registrations are stopped |
 | Attendee registers twice | Duplicate registration is prevented |
 | Attendee cancels registration | Seat becomes available if registration remains open |
 | Organizer cancels event | Registered attendees are notified |
@@ -640,7 +624,6 @@ There are no Pending, Approved, Declined, or Waitlisted statuses.
 | Automatic registration confirmation | Essential |
 | Seat capacity management | Essential |
 | Registration deadline | Essential |
-| Manual registration closing | Essential |
 | Attendee management | Essential |
 | Registration cancellation | Essential |
 | Confirmation emails | Essential |
@@ -657,51 +640,9 @@ There are no Pending, Approved, Declined, or Waitlisted statuses.
 | Basic event statistics | High |
 | Event announcement emails | Medium |
 
-### Future Features — Version 2+
-
-| Feature | Description |
-|---|---|
-| Paid tickets | Sell event tickets |
-| Multiple ticket types | Early bird, regular, VIP |
-| Discount codes | Promotional discounts |
-| Recurring events | Repeat events |
-| Public organizer calendars | Display upcoming organizer events |
-| Event bookmarks | Save interesting events |
-| Follow organizers | Receive updates about new events |
-| Social features | Attendee interactions |
-| Co-hosting | Allow multiple organizers |
-| Advanced analytics | Detailed performance reports |
-| Calendar integration | Sync with external calendars |
-
 ---
 
-## 12. Features Excluded from Huddle
-
-The following are deliberately excluded:
-
-- Event draft saving.
-- Event preview before publishing.
-- Event duplication.
-- Manual registration approval.
-- Registration rejection.
-- Waitlist management.
-- Paid ticket processing.
-- Subscription billing.
-- Mobile applications.
-- Real-time messaging.
-- Video conferencing.
-- Built-in live streaming.
-- Organization workspaces.
-- Multiple organizer permission levels.
-- Complex CRM functionality.
-- AI-powered recommendations.
-- Advanced marketing automation.
-
-These features are not necessary for the initial product.
-
----
-
-## 13. Edge Cases
+## 12. Edge Cases
 
 ### Event-related
 
@@ -723,7 +664,6 @@ These features are not necessary for the initial product.
 - Attendee provides an invalid email.
 - Attendee tries to cancel an already cancelled registration.
 - Two people attempt to register for the final available seat simultaneously.
-- Attendee tries to register after the organizer closes registration.
 
 ### Check-in-related
 
@@ -737,7 +677,7 @@ The platform should handle these situations with clear messages rather than fail
 
 ---
 
-## 14. Non-Functional Requirements
+## 13. Non-Functional Requirements
 
 ### Usability
 - Easy for first-time users.
@@ -773,7 +713,7 @@ The platform should handle these situations with clear messages rather than fail
 
 ---
 
-## 15. Success Metrics
+## 14. Success Metrics
 
 | Metric | What it measures |
 |---|---|
@@ -799,7 +739,7 @@ The platform should handle these situations with clear messages rather than fail
 
 ---
 
-## 16. Product Limitations and Assumptions
+## 15. Product Limitations and Assumptions
 
 For the initial release:
 
@@ -814,11 +754,11 @@ For the initial release:
 9. Event discovery uses searchable public listings.
 10. Huddle is a web application, not a mobile application.
 11. All valid registrations are automatically confirmed while registration is open.
-12. Registration ends when the seat limit, deadline, or organizer's manual closing condition is reached.
+12. Registration ends when the seat limit or deadline is reached.
 
 ---
 
-## 17. Development Milestones
+## 16. Development Milestones
 
 Development should proceed through complete, manageable feature groups.
 
@@ -828,7 +768,7 @@ Development should proceed through complete, manageable feature groups.
 | 2. Event Management | Create, edit, publish, cancel events |
 | 3. Public Event Experience | Event details and shareable pages |
 | 4. Registration | Registration forms and custom questions |
-| 5. Registration Rules | Automatic confirmation, capacity and closing conditions |
+| 5. Registration Rules | Automatic confirmation, capacity and registration deadline |
 | 6. Attendee Management | Attendee lists, cancellation and CSV export |
 | 7. Notifications | Confirmation and important event emails |
 | 8. Discovery | Search, categories and filters |
@@ -839,7 +779,7 @@ Each milestone should be completed and manually tested before moving to the next
 
 ---
 
-## 18. Final Product Definition
+## 17. Final Product Definition
 
 Huddle is a lightweight event management and discovery platform designed for individuals.
 
@@ -850,7 +790,7 @@ It allows people to:
 - Discover interesting events.
 - Collect attendee registrations.
 - Automatically confirm registrations.
-- Control registration closing conditions.
+- Automatically close registration at capacity or the deadline.
 - Manage attendee information.
 - Send event notifications.
 - Track event attendance.
