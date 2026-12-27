@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Huddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body data-page="register">
+    <main id="main" class="section">
+        <div class="container container-narrow stack-md">
+            <div>
+                <a id="reg-back" href="discover.html" class="btn btn-ghost btn-sm">Back to event</a>
+                <h2 id="reg-title" style="margin-top:8px">Register</h2>
+                <p id="reg-sub" class="muted"></p>
+            </div>
+            <form id="reg-form" class="panel stack-md">
+                <div class="field"><label for="reg-name">Full name *</label><input id="reg-name" name="name"
+                        class="input" required placeholder="e.g. Ayesha Siddiqua" /></div>
+                <div class="grid-2">
+                    <div class="field"><label for="reg-email">Email address *</label><input id="reg-email" name="email"
+                            type="email" class="input" required placeholder="you@example.com" /></div>
+                    <div class="field"><label for="reg-phone">Phone number (optional)</label><input id="reg-phone"
+                            name="phone" type="tel" class="input" placeholder="+880 1XXX-XXXXXX" /></div>
+                </div>
+                <div id="reg-questions" class="stack-md"></div>
+                <div id="reg-err" class="notice notice-danger" style="display:none"></div>
+                <div class="row-between">
+                    <span id="reg-seats" class="muted" style="font-size:13px"></span>
+                    <button type="submit" class="btn btn-primary btn-lg">Confirm Registration</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="js/core.js"></script>
+    <script src="js/public.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discover Events | Huddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body data-page="discover">
+    <main id="main">
+        <section class="page-head">
+            <div class="container row-between">
+                <div class="stack-xs">
+                    <h2>Discover Events</h2>
+                    <p class="muted">Find upcoming workshops, meetups, and conferences. No account required to register.
+                    </p>
+                </div>
+                <span id="disc-count" class="badge badge-accent mono"></span>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:32px">
+            <div class="container stack-md">
+                <div class="panel panel-tight stack-sm">
+                    <div class="row" style="gap:10px">
+                        <div class="search-wrap">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="disc-q" class="input" type="search"
+                                placeholder="Search by title, organizer, category, or location..." />
+                        </div>
+                        <select id="disc-fmt" class="select" style="width:auto;min-width:160px">
+                            <option value="All">All formats</option>
+                            <option value="In-person">In-person</option>
+                            <option value="Online">Online</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div id="disc-cats" class="pills"></div>
+                </div>
+                <div id="disc-grid" class="grid-3"></div>
+            </div>
+        </section>
+    </main>
+    <script src="js/core.js"></script>
+    <script src="js/public.js"></script>
+</body>
+
+</html>

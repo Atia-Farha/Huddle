@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Editor | Huddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body data-page="event-form">
+    <main id="main" class="section">
+        <div class="container container-narrow stack-md">
+            <h2 id="form-heading">Create &amp; Publish Event</h2>
+            <form id="event-form" class="panel stack-md">
+                <div class="field"><label for="ev-title">Event title *</label><input id="ev-title" name="title"
+                        class="input" required placeholder="e.g. Campus Web Dev Workshop" /></div>
+                <div class="field"><label for="ev-desc">Description *</label><textarea id="ev-desc" name="description"
+                        class="textarea" required></textarea></div>
+                <div class="grid-2">
+                    <div class="field"><label for="ev-cat">Category</label><select id="ev-cat" name="category"
+                            class="select"></select></div>
+                    <div class="field"><label for="ev-vis">Visibility</label><select id="ev-vis" name="visibility"
+                            class="select">
+                            <option value="Public">Public (listed in Discover)</option>
+                            <option value="Unlisted">Unlisted (direct link only)</option>
+                        </select></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label for="ev-cover">Cover theme</label><select id="ev-cover" name="cover"
+                            class="select"></select></div>
+                    <div class="field"><label for="ev-cover-url">Custom cover image URL (optional)</label><input
+                            id="ev-cover-url" name="coverUrl" type="url" class="input" placeholder="https://..." />
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label for="ev-sd">Start date *</label><input id="ev-sd" name="startDate"
+                            type="date" class="input" required /></div>
+                    <div class="field"><label for="ev-st">Start time *</label><input id="ev-st" name="startTime"
+                            type="time" class="input" required /></div>
+                    <div class="field"><label for="ev-ed">End date *</label><input id="ev-ed" name="endDate" type="date"
+                            class="input" required /></div>
+                    <div class="field"><label for="ev-et">End time *</label><input id="ev-et" name="endTime" type="time"
+                            class="input" required /></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label for="ev-tz">Timezone</label><input id="ev-tz" name="timezone"
+                            class="input" placeholder="e.g. Asia/Dhaka (UTC+6)" /></div>
+                    <div class="field"><label for="ev-fmt">Event format</label><select id="ev-fmt" name="format"
+                            class="select">
+                            <option>In-person</option>
+                            <option>Online</option>
+                            <option>Hybrid</option>
+                        </select></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label for="ev-loc">Physical location</label><input id="ev-loc" name="location"
+                            class="input" placeholder="Venue name &amp; room" /></div>
+                    <div class="field"><label for="ev-link">Online meeting link</label><input id="ev-link"
+                            name="onlineLink" type="url" class="input" placeholder="https://meet..." /></div>
+                </div>
+                <div class="grid-2">
+                    <div class="field"><label for="ev-cap">Capacity (blank = unlimited)</label><input id="ev-cap"
+                            name="capacity" type="number" min="1" class="input" /></div>
+                    <div class="field"><label for="ev-dl">Registration deadline (optional)</label><input id="ev-dl"
+                            name="deadline" type="datetime-local" class="input" /></div>
+                </div>
+                <div class="panel-subtle stack-sm">
+                    <div class="row-between"><strong>Custom Registration Questions</strong><button type="button"
+                            class="btn btn-sm" id="add-q-btn">Add Question</button></div>
+                    <div id="q-builder" class="stack-sm"></div>
+                </div>
+                <div id="ev-err" class="notice notice-danger" style="display:none"></div>
+                <div class="row-between">
+                    <a id="form-cancel" href="events.html" class="btn">Cancel</a>
+                    <button id="form-submit" type="submit" class="btn btn-primary btn-lg">Publish Event</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="../js/core.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

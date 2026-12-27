@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huddle | Event Management &amp; Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body data-page="home">
+    <main id="main">
+        <section class="hero">
+            <div class="container hero-center stack-md">
+                <h1>Create, discover, and manage events without the clutter.</h1>
+                <p class="muted measure" style="font-size:1.1rem">Publish a clean event page in minutes, accept instant
+                    registrations with automatic seat limits, and check attendees in at the door with QR tickets.</p>
+                <div class="row" style="justify-content:center">
+                    <a href="discover.html" class="btn btn-primary btn-lg">Discover Events</a>
+                    <a href="auth/signup.html" class="btn btn-lg">Host an Event</a>
+                </div>
+                <div class="hero-proof">
+                    <span><i class="fa-solid fa-check"></i> No attendee accounts</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container stack-lg">
+                <div class="stack-md">
+                    <h2>Features</h2>
+                    <div class="workflow-strip">
+                        <div class="workflow-item">
+                            <div class="workflow-icon"><i class="fa-regular fa-calendar-plus"></i></div>
+                            <h3>Event Creation &amp; Publishing</h3>
+                            <p class="muted" style="font-size:14px">Publish public or unlisted events with cover themes,
+                                online, in-person, or hybrid formats, and shareable links.</p>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-icon"><i class="fa-solid fa-user-check"></i></div>
+                            <h3>Accountless Registration</h3>
+                            <p class="muted" style="font-size:14px">Attendees register without creating an account,
+                                answer custom questions, and are protected against duplicate signups.</p>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <h3>Auto Capacity &amp; Deadlines</h3>
+                            <p class="muted" style="font-size:14px">Valid registrations confirm automatically and close
+                                the moment seat limits or deadlines are reached.</p>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-icon"><i class="fa-solid fa-qrcode"></i></div>
+                            <h3>QR Tickets &amp; Check-in</h3>
+                            <p class="muted" style="font-size:14px">Every confirmed attendee gets a unique QR ticket and
+                                cancellation link for fast door verification and check-in.</p>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-icon"><i class="fa-solid fa-users"></i></div>
+                            <h3>Attendee Management &amp; CSV</h3>
+                            <p class="muted" style="font-size:14px">Search, filter, inspect custom responses, manage
+                                cancellations, and export the full attendee list to CSV.</p>
+                        </div>
+                        <div class="workflow-item">
+                            <div class="workflow-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                            <h3>Announcements &amp; Statistics</h3>
+                            <p class="muted" style="font-size:14px">Send announcements to registered attendees, review
+                                notification logs, and track live attendance rates.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stack-md">
+                    <div class="row-between">
+                        <h2>Upcoming &amp; Recently Published</h2>
+                        <a href="discover.html" class="btn btn-ghost btn-sm">Browse all events</a>
+                    </div>
+                    <div id="upcoming-grid" class="grid-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container hero-center stack-md">
+                <h2>Ready to host your next event?</h2>
+                <p class="muted measure" style="font-size:1.05rem">Create an organizer account and publish your first
+                    event page in under two minutes.</p>
+                <div class="row" style="justify-content:center">
+                    <a href="auth/signup.html" class="btn btn-primary btn-lg">Create Event</a>
+                    <a href="discover.html" class="btn btn-lg">Explore Events</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/core.js"></script>
+    <script src="js/public.js"></script>
+</body>
+
+</html>

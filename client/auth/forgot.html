@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset Password | Huddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body data-page="forgot">
+    <main id="main" class="container-auth panel stack-md">
+        <h2>Reset password</h2>
+        <p class="muted" style="font-size:14px">Enter your account email and we will send password recovery
+            instructions.</p>
+        <form id="forgot-form" class="stack-sm">
+            <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" class="input"
+                    required /></div>
+            <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+        </form>
+        <a href="login.html" class="btn btn-ghost btn-sm">Back to login</a>
+    </main>
+    <script src="../js/core.js"></script>
+    <script src="../js/public.js"></script>
+</body>
+
+</html>

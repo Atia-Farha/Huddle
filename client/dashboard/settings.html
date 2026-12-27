@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings | Huddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body data-page="settings">
+    <main id="main" class="section">
+        <div class="container">
+            <div class="dash-header">
+                <div class="stack-xs">
+                    <h2>Settings</h2>
+                    <p class="muted">Manage your organizer profile, password, and account.</p>
+                </div>
+            </div>
+
+            <div class="settings-row">
+                <div class="stack-xs">
+                    <h3>Account Information</h3>
+                    <p class="muted" style="font-size:13.5px">Your name and email shown on events you organize.</p>
+                </div>
+                <form id="profile-form" class="panel stack-md">
+                    <div class="grid-2">
+                        <div class="field"><label for="p-name">Full name</label><input id="p-name" name="name"
+                                class="input" required /></div>
+                        <div class="field"><label for="p-email">Email</label><input id="p-email" name="email"
+                                type="email" class="input" required /></div>
+                    </div>
+                    <div class="row" style="justify-content:flex-end"><button type="submit" class="btn btn-primary">Save
+                            Changes</button></div>
+                </form>
+            </div>
+
+            <div class="settings-row">
+                <div class="stack-xs">
+                    <h3>Password</h3>
+                    <p class="muted" style="font-size:13.5px">Use at least 6 characters to keep your organizer account
+                        secure.</p>
+                </div>
+                <form id="password-form" class="panel stack-md">
+                    <div class="grid-2">
+                        <div class="field"><label for="p-pw">New password</label><input id="p-pw" name="password"
+                                type="password" class="input" placeholder="At least 6 characters" required
+                                minlength="6" /></div>
+                        <div class="field"><label for="p-pw2">Confirm password</label><input id="p-pw2"
+                                name="confirmPassword" type="password" class="input" placeholder="Re-enter password"
+                                required minlength="6" /></div>
+                    </div>
+                    <div id="pw-err" class="notice notice-danger" style="display:none"></div>
+                    <div class="row" style="justify-content:flex-end"><button type="submit" class="btn">Update
+                            Password</button></div>
+                </form>
+            </div>
+
+            <div class="settings-row">
+                <div class="stack-xs">
+                    <h3>Danger Zone</h3>
+                    <p class="muted" style="font-size:13.5px">Permanently delete your account and all events you
+                        created.</p>
+                </div>
+                <div class="panel danger-panel row-between">
+                    <div class="stack-xs">
+                        <strong>Delete Account</strong>
+                        <span class="muted" style="font-size:13.5px">This action cannot be undone.</span>
+                    </div>
+                    <button type="button" class="btn btn-danger" id="delete-account-btn">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../js/core.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organizer Dashboard | Huddle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body data-page="dashboard">
+    <main id="main" class="section">
+        <div class="container stack-lg">
+            <div class="row-between">
+                <div>
+                    <h2>Organizer Dashboard</h2>
+                    <p id="dash-welcome" class="muted"></p>
+                </div>
+                <a href="event-form.html" class="btn btn-primary">Create Event</a>
+            </div>
+            <div id="dash-kpis" class="kpi-strip"></div>
+            <div class="grid-2">
+                <div class="panel stack-sm">
+                    <div class="row-between">
+                        <h3>Your Upcoming Events</h3><a href="events.html" class="btn btn-ghost btn-sm">View all</a>
+                    </div>
+                    <div id="dash-upcoming"></div>
+                </div>
+                <div class="panel stack-sm">
+                    <h3>Recent Registrations</h3>
+                    <div id="dash-regs"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../js/core.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>
