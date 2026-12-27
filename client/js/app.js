@@ -65,8 +65,8 @@ function mountShell(page) {
           <span class="mark"><i class="fa-solid fa-calendar-days"></i></span>
           <span>Huddle</span>
         </a>
-        <button type="button" class="button small" id="menu">
-          <i class="fa-solid fa-bars"></i> Menu
+        <button type="button" class="button ghost small" id="menu" aria-label="Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
         </button>
       </div>
       <aside class="sidebar" id="sidebar">
@@ -117,9 +117,23 @@ function mountChrome() {
           <a href="${ROOT}index.html#features">Features</a>
           <a href="${ROOT}discover.html">Discover</a>
         </nav>
-        <div class="row gap small">
+        <div class="actions row gap small">
           <a href="${ROOT}auth/login.html" class="button small">Sign in</a>
           <a href="${ROOT}auth/signup.html" class="button primary small">Sign up</a>
+        </div>
+        <button type="button" class="button ghost small hamburger" id="toggle" aria-label="Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <div class="drawer" id="drawer" hidden>
+        <nav class="menu">
+          <a href="${ROOT}index.html" class="menuitem">Home</a>
+          <a href="${ROOT}index.html#features" class="menuitem">Features</a>
+          <a href="${ROOT}discover.html" class="menuitem">Discover</a>
+        </nav>
+        <div class="stack small">
+          <a href="${ROOT}auth/login.html" class="button full">Sign in</a>
+          <a href="${ROOT}auth/signup.html" class="button primary full">Sign up</a>
         </div>
       </div>`;
     document.body.prepend(header);
@@ -155,7 +169,7 @@ function mountChrome() {
 
 function createQuestion(types, data = {}) {
     const row = document.createElement('div');
-    row.className = 'panel tight stack tiny question-row';
+    row.className = 'panel tight stack small question';
 
     const list = types
         .map((type) => {
@@ -168,17 +182,29 @@ function createQuestion(types, data = {}) {
     const options = Array.isArray(data.options) ? data.options.join(', ') : '';
 
     row.innerHTML = `
-      <div class="row gap small">
-        <input class="input grow" name="question_label[]" placeholder="Question prompt" value="${data.label || ''}" />
-        <select class="select question-type select-narrow" name="question_type[]">${list}</select>
-        <label class="check">
-          <input type="checkbox" name="question_required[]" ${data.required ? 'checked' : ''} /> Required
-        </label>
-        <button type="button" class="button ghost small question-remove">
+      <div class="between">
+        <span class="label-heading">Question</span>
+        <button type="button" class="button ghost small remove" aria-label="Remove question">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <input class="input question-options" name="question_options[]" placeholder="Comma-separated options" value="${options}" ${isChoice ? '' : 'hidden'} />`;
+      <div class="grid two">
+        <div class="field">
+          <label>Prompt *</label>
+          <input class="input" name="question_label[]" placeholder="e.g. What is your current role?" value="${data.label || ''}" required />
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select class="select type" name="question_type[]">${list}</select>
+        </div>
+      </div>
+      <div class="field options" ${isChoice ? '' : 'hidden'}>
+        <label>Options</label>
+        <input class="input" name="question_options[]" placeholder="Comma-separated, e.g. Student, Developer, Designer" value="${options}" />
+      </div>
+      <label class="check">
+        <input type="checkbox" name="question_required[]" ${data.required ? 'checked' : ''} /> Required question
+      </label>`;
 
     return row;
 }
@@ -217,20 +243,20 @@ function setupForm(types) {
     });
 
     questions.addEventListener('click', (event) => {
-        const removeButton = event.target.closest('.question-remove');
+        const removeButton = event.target.closest('.remove');
         if (removeButton) {
-            removeButton.closest('.question-row')?.remove();
+            removeButton.closest('.question')?.remove();
         }
     });
 
     questions.addEventListener('change', (event) => {
-        if (!event.target.classList.contains('question-type')) {
+        if (!event.target.classList.contains('type')) {
             return;
         }
 
-        const optionsInput = event.target.closest('.question-row')?.querySelector('.question-options');
-        if (optionsInput) {
-            optionsInput.hidden = !event.target.value.includes('choice');
+        const optionsField = event.target.closest('.question')?.querySelector('.options');
+        if (optionsField) {
+            optionsField.hidden = !event.target.value.includes('choice');
         }
     });
 }
@@ -291,9 +317,34 @@ document.addEventListener('DOMContentLoaded', () => {
     bindFilter('#attendee-search', '#attendee-status', null, '#attendees > tr', 'status');
 });
 
+function setDrawer(open) {
+    const drawer = document.getElementById('drawer');
+    const toggle = document.getElementById('toggle');
+    if (!drawer || !toggle) {
+        return;
+    }
+
+    drawer.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+}
+
 document.addEventListener('click', (event) => {
     if (event.target.closest('#menu')) {
-        document.getElementById('sidebar')?.classList.toggle('open');
+        const sidebar = document.getElementById('sidebar');
+        const menu = document.getElementById('menu');
+        if (sidebar && menu) {
+            const open = sidebar.classList.toggle('open');
+            menu.setAttribute('aria-expanded', String(open));
+            menu.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        }
+    }
+
+    if (event.target.closest('#toggle')) {
+        const drawer = document.getElementById('drawer');
+        setDrawer(Boolean(drawer?.hidden));
+    } else if (event.target.closest('#drawer a') || !event.target.closest('.header')) {
+        setDrawer(false);
     }
 
     const copyButton = event.target.closest('#copy');
@@ -326,5 +377,11 @@ document.addEventListener('click', (event) => {
         document.querySelectorAll('.backdrop').forEach((modal) => {
             modal.hidden = true;
         });
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        setDrawer(false);
     }
 });

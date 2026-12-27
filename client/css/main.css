@@ -31,6 +31,7 @@ html {
 *::before,
 *::after {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -262,10 +263,6 @@ p {
     min-width: 150px;
 }
 
-.select-narrow {
-    width: 150px;
-}
-
 .limit {
     max-width: 320px;
 }
@@ -369,6 +366,14 @@ p {
 .navigation a:hover {
     color: var(--accent);
     background: var(--soft);
+}
+
+.button.hamburger {
+    display: none;
+}
+
+.drawer {
+    display: none;
 }
 
 .back {
@@ -484,6 +489,10 @@ p {
 
 .panel.danger {
     border-color: #f3c6c6;
+}
+
+.panel.danger h3 {
+    color: var(--danger);
 }
 
 .badge {
@@ -1447,8 +1456,93 @@ progress.progress.success::-moz-progress-bar {
         display: flex;
     }
 
+    .sidebar .brand {
+        display: none;
+    }
+
     .workspace {
         padding: 20px 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navigation,
+    .actions {
+        display: none;
+    }
+
+    .button.hamburger {
+        display: inline-flex;
+    }
+
+    .drawer {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 16px 24px 24px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .table.cards {
+        border: none;
+        background: transparent;
+        overflow: visible;
+    }
+
+    .table.cards thead {
+        display: none;
+    }
+
+    .table.cards tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .table.cards tr {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .table.cards td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0;
+        border-bottom: none;
+        text-align: right;
+    }
+
+    .table.cards td[data-label]::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        text-align: left;
+    }
+
+    .table.cards td:first-child {
+        text-align: left;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .table.cards td:last-child {
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        justify-content: flex-end;
     }
 }
 
@@ -1457,17 +1551,8 @@ progress.progress.success::-moz-progress-bar {
         padding: 0 16px;
     }
 
-    .header-inner {
-        height: auto;
-        padding: 10px 0;
-        flex-wrap: wrap;
-    }
-
-    .navigation {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-        padding-top: 6px;
+    .drawer {
+        padding: 16px 16px 24px;
     }
 
     .ticket-body,

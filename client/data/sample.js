@@ -372,14 +372,16 @@ function renderEvents(data) {
                 <span class="muted small">${event.category} · ${event.format}</span>
               </div>
             </td>
-            <td class="small">${formatDate(event.startDate)}</td>
-            <td><span class="badge ${statusClass(event.status)}">${event.status}</span></td>
-            <td class="small muted">${event.visibility}</td>
-            <td class="right mono small">
-              ${count}${event.capacity ? ` / ${event.capacity}` : ''}
-              ${progress}
+            <td data-label="Date" class="small">${formatDate(event.startDate)}</td>
+            <td data-label="Status"><span class="badge ${statusClass(event.status)}">${event.status}</span></td>
+            <td data-label="Visibility" class="small muted">${event.visibility}</td>
+            <td data-label="Registrations" class="right mono small">
+              <div class="stack tiny">
+                <span>${count}${event.capacity ? ` / ${event.capacity}` : ''}</span>
+                ${progress}
+              </div>
             </td>
-            <td class="small muted">${remaining}</td>
+            <td data-label="Availability" class="small muted">${remaining}</td>
             <td class="right">
               <div class="row end gap tiny">
                 <a href="manage.html?id=${event.id}" class="button small">Manage</a>
