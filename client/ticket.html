@@ -10,13 +10,64 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="css/main.css" />
 </head>
 
 <body data-page="ticket">
-    <main id="main" class="section"></main>
-    <script src="js/core.js"></script>
-    <script src="js/public.js"></script>
+    <main id="main" class="section">
+        <div class="container frame stack medium">
+            <div class="notice success">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <strong>You're registered!</strong> A confirmation email with your QR ticket has been sent to
+                    <strong id="sent"></strong>.
+                </div>
+            </div>
+
+            <div class="ticket">
+                <div class="ticket-header stack small">
+                    <div class="between">
+                        <span id="status" class="badge confirmed"></span>
+                        <span id="code" class="mono muted small"></span>
+                    </div>
+                    <h2 id="title"></h2>
+                    <div class="row muted medium gap large">
+                        <span><i class="fa-regular fa-calendar"></i> <span id="date"></span></span>
+                        <span><i class="fa-solid fa-location-dot"></i> <span id="place"></span></span>
+                    </div>
+                </div>
+
+                <div class="ticket-body">
+                    <div class="qrcode">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span class="mono faint tiny">Show at check-in</span>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="stack tiny">
+                            <span class="faint tiny">Attendee</span>
+                            <strong id="name"></strong>
+                        </div>
+                        <div class="stack tiny">
+                            <span class="faint tiny">Format</span>
+                            <strong id="format"></strong>
+                        </div>
+                        <div class="stack tiny wide">
+                            <span class="faint tiny">Email</span>
+                            <span id="email" class="muted medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-footer">
+                    <a id="event-link" href="event.html" class="button small">View Event Page</a>
+                    <a id="cancel-link" href="cancel.html" class="button danger small">Cancel Registration</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="data/sample.js"></script>
 </body>
 
 </html>

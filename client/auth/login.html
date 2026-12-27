@@ -10,43 +10,41 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="../css/main.css" />
 </head>
 
 <body data-page="login">
-    <main id="main" class="auth-page">
-        <div class="auth-card stack-md">
-            <div class="stack-xs">
+    <main id="main" class="entrance">
+        <div class="account-card stack medium">
+            <div class="stack tiny">
                 <h2>Sign in to Huddle</h2>
-                <p class="muted" style="font-size:14px">Manage your events, attendees, and check-ins.</p>
+                <p class="muted medium">Manage your events, attendees, and check-ins.</p>
             </div>
-            <form id="auth-form" class="stack-sm">
+            <form action="../dashboard/index.html" class="stack small">
                 <div class="field">
-                    <label for="a-email">Email</label>
-                    <input id="a-email" name="email" type="email" class="input" placeholder="you@example.com"
-                        required />
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" class="input" placeholder="you@example.com" required />
                 </div>
                 <div class="field">
-                    <div class="row-between">
-                        <label for="a-pass">Password</label>
-                        <a href="forgot.html" class="muted" style="font-size:12.5px">Forgot password?</a>
+                    <div class="between">
+                        <label for="password">Password</label>
+                        <a href="forgot.html" class="muted small">Forgot password?</a>
                     </div>
-                    <input id="a-pass" name="password" type="password" class="input" placeholder="••••••••" required
+                    <input id="password" name="password" type="password" class="input" placeholder="••••••••" required
                         minlength="6" />
                 </div>
-                <div id="auth-err" class="notice notice-danger" style="display:none"></div>
-                <button type="submit" class="btn btn-primary btn-lg btn-block">Sign in</button>
+                <button type="submit" class="button primary large full">Sign in</button>
             </form>
-            <div class="auth-divider">or</div>
-            <button type="button" class="btn btn-block" id="demo-login">Continue as Demo Organizer</button>
-            <div class="auth-links">
+            <div class="divider">or</div>
+            <a href="../dashboard/index.html" class="button full">Continue as Demo Organizer</a>
+            <div class="account-links">
                 <span class="muted">New to Huddle?</span>
                 <a href="signup.html">Create an account</a>
             </div>
         </div>
     </main>
-    <script src="../js/core.js"></script>
-    <script src="../js/public.js"></script>
+    <script src="../js/app.js"></script>
 </body>
 
 </html>

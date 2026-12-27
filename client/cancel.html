@@ -10,13 +10,61 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="css/main.css" />
 </head>
 
 <body data-page="cancel">
-    <main id="main" class="section"></main>
-    <script src="js/core.js"></script>
-    <script src="js/public.js"></script>
+    <main id="main" class="section">
+        <div class="container frame stack medium">
+            <div>
+                <a id="back" href="ticket.html" class="muted back">
+                    <i class="fa-solid fa-arrow-left"></i> Back to ticket
+                </a>
+            </div>
+
+            <div class="ticket">
+                <div class="ticket-header stack small">
+                    <div class="between">
+                        <span class="badge warning">Cancellation Request</span>
+                        <span id="code" class="mono muted small"></span>
+                    </div>
+                    <h2>Cancel Registration</h2>
+                    <p class="muted medium">Are you sure you want to cancel your registration for <strong
+                            id="title"></strong>?</p>
+                </div>
+
+                <div class="stack medium spacious">
+                    <div class="ticket-details">
+                        <div class="stack tiny">
+                            <span class="faint tiny">Attendee</span>
+                            <strong id="name"></strong>
+                        </div>
+                        <div class="stack tiny">
+                            <span class="faint tiny">Date &amp; Time</span>
+                            <span id="date" class="medium"></span>
+                        </div>
+                        <div class="stack tiny wide">
+                            <span class="faint tiny">Email</span>
+                            <span id="email" class="muted medium"></span>
+                        </div>
+                    </div>
+
+                    <div class="notice warning">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <div>Cancelling frees your seat immediately for other attendees and cannot be undone.</div>
+                    </div>
+                </div>
+
+                <div class="ticket-footer">
+                    <a id="keep" href="ticket.html" class="button">Keep Ticket</a>
+                    <a id="confirm" href="discover.html" class="button danger">Confirm Cancellation</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="data/sample.js"></script>
 </body>
 
 </html>

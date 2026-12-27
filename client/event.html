@@ -10,13 +10,87 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="css/main.css" />
 </head>
 
 <body data-page="event">
-    <main id="main" class="section"></main>
-    <script src="js/core.js"></script>
-    <script src="js/public.js"></script>
+    <main id="main" class="section">
+        <div class="container stack medium">
+            <div>
+                <a href="discover.html" class="muted back">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Discover
+                </a>
+            </div>
+
+            <div id="cover" class="cover large indigo">
+                <div class="row">
+                    <span id="category" class="badge tag"></span>
+                    <span id="format" class="badge dark"></span>
+                </div>
+            </div>
+
+            <div class="grid event">
+                <div class="stack medium">
+                    <div class="stack small">
+                        <h1 id="title"></h1>
+                        <p class="muted">Hosted by <strong id="organizer" class="ink"></strong></p>
+                    </div>
+                    <div class="panel stack small spacious">
+                        <h3>About this event</h3>
+                        <p id="description" class="measure"></p>
+                    </div>
+                </div>
+
+                <aside class="panel aside stack medium">
+                    <div class="between">
+                        <span id="status" class="badge open"></span>
+                        <span id="seats" class="mono muted small"></span>
+                    </div>
+                    <div class="stack small">
+                        <div class="detail">
+                            <span class="detail-icon"><i class="fa-regular fa-calendar"></i></span>
+                            <div>
+                                <div><strong id="start"></strong></div>
+                                <div id="end" class="muted small"></div>
+                            </div>
+                        </div>
+                        <div id="location-row" class="detail">
+                            <span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span>
+                            <div>
+                                <strong>Location</strong>
+                                <div id="location" class="muted"></div>
+                            </div>
+                        </div>
+                        <div id="online-row" class="detail" hidden>
+                            <span class="detail-icon"><i class="fa-solid fa-video"></i></span>
+                            <div>
+                                <strong>Online Access</strong>
+                                <div>
+                                    <a id="online" href="#" target="_blank" rel="noopener" class="external"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="deadline-row" class="detail" hidden>
+                            <span class="detail-icon"><i class="fa-solid fa-users"></i></span>
+                            <div>
+                                <strong>Registration Deadline</strong>
+                                <div id="deadline" class="muted"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stack tiny top-small">
+                        <a id="register" href="register.html" class="button primary large full">Register Now</a>
+                        <button type="button" class="button full" id="copy">
+                            <i class="fa-regular fa-copy"></i> Copy Event Link
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="data/sample.js"></script>
 </body>
 
 </html>

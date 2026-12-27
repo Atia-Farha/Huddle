@@ -1,0 +1,68 @@
+[
+    {
+        "id": "registration-101",
+        "event": "event-1",
+        "name": "Nadia Karim",
+        "email": "nadia@example.com",
+        "phone": "+880 1711-000101",
+        "status": "Checked In",
+        "code": "HUD-101-A9K",
+        "date": "Dec 21, 2026",
+        "answers": {
+            "What is your current role?": "Designer",
+            "What do you hope to learn?": "Token architecture"
+        }
+    },
+    {
+        "id": "registration-102",
+        "event": "event-1",
+        "name": "Tariq Hasan",
+        "email": "tariq@example.com",
+        "phone": "+880 1812-000202",
+        "status": "Checked In",
+        "code": "HUD-102-B4M",
+        "date": "Dec 22, 2026",
+        "answers": {
+            "What is your current role?": "Developer",
+            "What do you hope to learn?": "Component patterns"
+        }
+    },
+    {
+        "id": "registration-103",
+        "event": "event-1",
+        "name": "Sadia Rahman",
+        "email": "sadia@example.com",
+        "phone": "",
+        "status": "Confirmed",
+        "code": "HUD-103-C7P",
+        "date": "Dec 23, 2026",
+        "answers": {
+            "What is your current role?": "Student",
+            "What do you hope to learn?": "CSS layouts"
+        }
+    },
+    {
+        "id": "registration-104",
+        "event": "event-1",
+        "name": "Farhan Ahmed",
+        "email": "farhan@example.com",
+        "phone": "+880 1911-000404",
+        "status": "Cancelled",
+        "code": "HUD-104-D2X",
+        "date": "Dec 23, 2026",
+        "answers": {
+            "What is your current role?": "Product Manager"
+        }
+    },
+    {
+        "id": "registration-201",
+        "event": "event-2",
+        "name": "Rafiul Islam",
+        "email": "rafiul@example.com",
+        "phone": "",
+        "status": "Confirmed",
+        "code": "HUD-201-E8Q",
+        "date": "Dec 24, 2026",
+        "answers": {}
+    }
+]

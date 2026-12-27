@@ -16,41 +16,36 @@
 
 <body data-page="discover">
     <main id="main">
-        <section class="page-head">
-            <div class="container row-between">
-                <div class="stack-xs">
+        <section class="heading">
+            <div class="container between">
+                <div class="stack tiny">
                     <h2>Discover Events</h2>
                     <p class="muted">Find upcoming workshops, meetups, and conferences. No account required to register.
                     </p>
                 </div>
-                <span id="disc-count" class="badge badge-accent mono"></span>
             </div>
         </section>
 
-        <section class="section" style="padding-top:32px">
-            <div class="container stack-md">
-                <div class="panel panel-tight stack-sm">
-                    <div class="row" style="gap:10px">
-                        <div class="search-wrap">
+        <section class="section top-medium">
+            <div class="container stack medium">
+                <div class="panel tight stack small">
+                    <div class="row gap medium">
+                        <div class="search">
                             <i class="fa-solid fa-magnifying-glass"></i>
-                            <input id="disc-q" class="input" type="search"
+                            <input id="discover-search" class="input" type="search"
                                 placeholder="Search by title, organizer, category, or location..." />
                         </div>
-                        <select id="disc-fmt" class="select" style="width:auto;min-width:160px">
-                            <option value="All">All formats</option>
-                            <option value="In-person">In-person</option>
-                            <option value="Online">Online</option>
-                            <option value="Hybrid">Hybrid</option>
-                        </select>
+                        <select id="discover-format" class="select compact"></select>
                     </div>
-                    <div id="disc-cats" class="pills"></div>
+                    <div id="categories" class="pills"></div>
                 </div>
-                <div id="disc-grid" class="grid-3"></div>
+
+                <div id="discover" class="grid three"></div>
             </div>
         </section>
     </main>
-    <script src="js/core.js"></script>
-    <script src="js/public.js"></script>
+    <script src="js/app.js"></script>
+    <script src="data/sample.js"></script>
 </body>
 
 </html>

@@ -10,13 +10,191 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="../css/main.css" />
 </head>
 
 <body data-page="manage">
-    <main id="main" class="section"></main>
-    <script src="../js/core.js"></script>
-    <script src="../js/dashboard.js"></script>
+    <main id="main" class="section">
+        <div class="container stack medium">
+            <div class="toolbar">
+                <div class="stack tiny">
+                    <div class="row gap medium">
+                        <h2 id="title"></h2>
+                        <span id="status" class="badge open"></span>
+                    </div>
+                    <p id="meta" class="muted small"></p>
+                </div>
+            </div>
+
+            <div id="metrics" class="metrics"></div>
+
+            <div class="tabs">
+                <button type="button" class="tab active" data-tab="overview">Overview</button>
+                <button type="button" class="tab" data-tab="attendees">Attendees</button>
+                <button type="button" class="tab" data-tab="checkin">Check-in</button>
+                <button type="button" class="tab" data-tab="settings">Event Settings</button>
+            </div>
+
+            <div data-panel="overview" class="stack medium">
+                <div class="grid two">
+                    <div class="panel stack medium">
+                        <div class="stack tiny">
+                            <h3>Event Details &amp; Sharing</h3>
+                            <p id="share" class="muted small"></p>
+                        </div>
+                        <div id="details" class="stack tiny small"></div>
+                        <div class="row top-small">
+                            <a id="edit" href="event-form.html" class="button">Edit Event</a>
+                            <button type="button" class="button" id="copy">
+                                <i class="fa-regular fa-copy"></i> Copy Public Link
+                            </button>
+                            <a id="public" href="../event.html" class="link">
+                                View Public Page <i class="fa-solid fa-arrow-up-right-from-square tiny"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="panel stack small">
+                        <h3>Send Announcement</h3>
+                        <form id="notice-form" class="stack small">
+                            <div class="field">
+                                <label for="subject">Subject</label>
+                                <input id="subject" name="subject" class="input" required
+                                    placeholder="Important update for attendees" />
+                            </div>
+                            <div class="field">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" class="textarea" required
+                                    placeholder="Write your message to all registered attendees..."></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="button primary">
+                                    <i class="fa-regular fa-envelope"></i> Send to Registered Attendees
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="panel stack small">
+                    <div class="between">
+                        <h3>Email Notification Log</h3>
+                        <span id="notice-count" class="faint tiny"></span>
+                    </div>
+                    <div id="notices"></div>
+                </div>
+            </div>
+
+            <div data-panel="attendees" class="stack medium" hidden>
+                <div class="panel tight between gap medium">
+                    <div class="row grow gap medium">
+                        <div class="search limit">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="attendee-search" class="input" type="search"
+                                placeholder="Search name or email..." />
+                        </div>
+                        <select id="attendee-status" class="select compact"></select>
+                    </div>
+                    <button id="export" type="button" class="button">
+                        <i class="fa-solid fa-download"></i> Export CSV
+                    </button>
+                </div>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Attendee</th>
+                                <th>Phone</th>
+                                <th>Registered</th>
+                                <th>Status</th>
+                                <th>Ticket</th>
+                                <th class="right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendees"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div data-panel="checkin" class="stack medium" hidden>
+                <div class="grid two">
+                    <div class="panel stack small">
+                        <h3>Verify Ticket</h3>
+                        <p class="muted small">Enter an attendee's ticket code to check them in at the door.</p>
+                        <form id="checkin-form" class="row gap medium">
+                            <input name="code" class="input mono grow" placeholder="Ticket code" required />
+                            <button type="submit" class="button primary">
+                                <i class="fa-solid fa-qrcode"></i> Check In
+                            </button>
+                        </form>
+                    </div>
+                    <div class="panel stack small">
+                        <h3>Live Attendance</h3>
+                        <div id="rate" class="metric-value"></div>
+                        <progress id="bar" class="progress large success" value="0" max="100"></progress>
+                        <p id="left" class="faint tiny"></p>
+                    </div>
+                </div>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Attendee</th>
+                                <th>Ticket</th>
+                                <th>Status</th>
+                                <th class="right">Check-in</th>
+                            </tr>
+                        </thead>
+                        <tbody id="checkin"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div data-panel="settings" class="stack medium" hidden>
+                <div class="panel stack medium">
+                    <div class="stack tiny">
+                        <h3>Event Management Access</h3>
+                        <p class="muted small">Grant organizer access by email so collaborators can edit this event,
+                            manage attendees, and check people in.</p>
+                    </div>
+                    <form id="manager-form" class="row gap medium">
+                        <input name="email" type="email" class="input grow limit" placeholder="collaborator@example.com"
+                            required />
+                        <button type="submit" class="button primary">Grant Access</button>
+                    </form>
+                    <div id="managers"></div>
+                </div>
+                <div class="panel danger between">
+                    <div class="stack tiny">
+                        <h3>Danger Zone</h3>
+                        <p class="muted small">Cancel this event to notify registered attendees, or permanently delete
+                            it.</p>
+                    </div>
+                    <div class="row gap small">
+                        <button id="cancel-event" type="button" class="button danger">Cancel Event</button>
+                        <button id="delete-event" type="button" class="button ghost">Delete Event</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="backdrop" data-close hidden>
+        <div class="modal stack medium">
+            <div class="between">
+                <h3 id="modal-name"></h3>
+                <button type="button" class="button ghost small" data-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="between">
+                <span id="modal-email" class="muted"></span>
+                <span id="modal-code" class="mono"></span>
+            </div>
+            <div id="modal-body" class="stack tiny"></div>
+        </div>
+    </div>
+    <script src="../js/app.js"></script>
+    <script src="../data/sample.js"></script>
 </body>
 
 </html>

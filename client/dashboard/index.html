@@ -10,36 +10,49 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="../css/main.css" />
 </head>
 
 <body data-page="dashboard">
     <main id="main" class="section">
-        <div class="container stack-lg">
-            <div class="row-between">
-                <div>
-                    <h2>Organizer Dashboard</h2>
-                    <p id="dash-welcome" class="muted"></p>
+        <div class="container stack large">
+            <div class="toolbar">
+                <div class="stack tiny">
+                    <h2>Overview</h2>
+                    <p id="welcome" class="muted"></p>
                 </div>
-                <a href="event-form.html" class="btn btn-primary">Create Event</a>
+                <div class="row gap small">
+                    <a href="events.html" class="button">My Events</a>
+                    <a href="event-form.html" class="button primary">
+                        <i class="fa-solid fa-plus"></i> Create Event
+                    </a>
+                </div>
             </div>
-            <div id="dash-kpis" class="kpi-strip"></div>
-            <div class="grid-2">
-                <div class="panel stack-sm">
-                    <div class="row-between">
-                        <h3>Your Upcoming Events</h3><a href="events.html" class="btn btn-ghost btn-sm">View all</a>
+
+            <div id="metrics" class="metrics"></div>
+
+            <div class="grid two">
+                <div class="panel stack small">
+                    <div class="between">
+                        <h3>Upcoming Events</h3>
+                        <a href="events.html" class="muted small">View all</a>
                     </div>
-                    <div id="dash-upcoming"></div>
+                    <div id="upcoming"></div>
                 </div>
-                <div class="panel stack-sm">
-                    <h3>Recent Registrations</h3>
-                    <div id="dash-regs"></div>
+
+                <div class="panel stack small">
+                    <div class="between">
+                        <h3>Recent Registrations</h3>
+                        <span class="faint tiny">Latest activity</span>
+                    </div>
+                    <div id="recent"></div>
                 </div>
             </div>
         </div>
     </main>
-    <script src="../js/core.js"></script>
-    <script src="../js/dashboard.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../data/sample.js"></script>
 </body>
 
 </html>

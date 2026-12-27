@@ -1,0 +1,16 @@
+[
+    {
+        "id": "notice-1",
+        "event": "event-1",
+        "recipient": "sadia@example.com",
+        "subject": "Registration Confirmed: Design Systems & Raw Web Craft",
+        "sent": "Dec 23, 2026 · 9:40 AM"
+    },
+    {
+        "id": "notice-2",
+        "event": "event-1",
+        "recipient": "farhan@example.com",
+        "subject": "Cancellation Confirmed: Design Systems & Raw Web Craft",
+        "sent": "Dec 24, 2026 · 11:00 AM"
+    }
+]

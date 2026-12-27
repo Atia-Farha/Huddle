@@ -10,37 +10,62 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="css/main.css" />
 </head>
 
 <body data-page="register">
     <main id="main" class="section">
-        <div class="container container-narrow stack-md">
+        <div class="container narrow stack medium">
             <div>
-                <a id="reg-back" href="discover.html" class="btn btn-ghost btn-sm">Back to event</a>
-                <h2 id="reg-title" style="margin-top:8px">Register</h2>
-                <p id="reg-sub" class="muted"></p>
+                <a id="back" href="event.html" class="muted back">
+                    <i class="fa-solid fa-arrow-left"></i> Back to event
+                </a>
             </div>
-            <form id="reg-form" class="panel stack-md">
-                <div class="field"><label for="reg-name">Full name *</label><input id="reg-name" name="name"
-                        class="input" required placeholder="e.g. Ayesha Siddiqua" /></div>
-                <div class="grid-2">
-                    <div class="field"><label for="reg-email">Email address *</label><input id="reg-email" name="email"
-                            type="email" class="input" required placeholder="you@example.com" /></div>
-                    <div class="field"><label for="reg-phone">Phone number (optional)</label><input id="reg-phone"
-                            name="phone" type="tel" class="input" placeholder="+880 1XXX-XXXXXX" /></div>
+
+            <div class="panel stack small">
+                <div class="between">
+                    <span id="category" class="badge accent"></span>
+                    <span id="seats" class="badge open mono"></span>
                 </div>
-                <div id="reg-questions" class="stack-md"></div>
-                <div id="reg-err" class="notice notice-danger" style="display:none"></div>
-                <div class="row-between">
-                    <span id="reg-seats" class="muted" style="font-size:13px"></span>
-                    <button type="submit" class="btn btn-primary btn-lg">Confirm Registration</button>
+                <h2 id="title"></h2>
+                <p id="summary" class="muted medium"></p>
+            </div>
+
+            <form id="register-form" action="ticket.html" class="panel stack medium spacious">
+                <div class="stack small">
+                    <div class="label-heading">Your Details</div>
+                    <div class="field">
+                        <label for="name">Full name *</label>
+                        <input id="name" name="name" class="input" required placeholder="Full name" />
+                    </div>
+                    <div class="grid two">
+                        <div class="field">
+                            <label for="email">Email address *</label>
+                            <input id="email" name="email" type="email" class="input" required
+                                placeholder="you@example.com" />
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone number (optional)</label>
+                            <input id="phone" name="phone" type="tel" class="input" placeholder="Phone number" />
+                        </div>
+                    </div>
+                </div>
+
+                <div id="question-section" class="divider-section" hidden>
+                    <div class="label-heading">Additional Questions</div>
+                    <div id="question-list" class="stack small"></div>
+                </div>
+
+                <div class="stack tiny">
+                    <button type="submit" class="button primary large full">Confirm Registration</button>
+                    <p class="faint small centered">No account required</p>
                 </div>
             </form>
         </div>
     </main>
-    <script src="js/core.js"></script>
-    <script src="js/public.js"></script>
+    <script src="js/app.js"></script>
+    <script src="data/sample.js"></script>
 </body>
 
 </html>

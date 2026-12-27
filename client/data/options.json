@@ -1,0 +1,57 @@
+{
+    "categories": [
+        "Technology",
+        "Education",
+        "Business",
+        "Networking",
+        "Workshop",
+        "Conference",
+        "Community",
+        "Entertainment",
+        "Other"
+    ],
+    "formats": [
+        "In-person",
+        "Online",
+        "Hybrid"
+    ],
+    "statuses": [
+        "Upcoming",
+        "Ongoing",
+        "Ended",
+        "Cancelled"
+    ],
+    "attendees": [
+        "Confirmed",
+        "Checked In",
+        "Cancelled"
+    ],
+    "covers": [
+        {
+            "value": "indigo",
+            "label": "Cobalt"
+        },
+        {
+            "value": "slate",
+            "label": "Slate"
+        },
+        {
+            "value": "forest",
+            "label": "Forest"
+        },
+        {
+            "value": "amber",
+            "label": "Amber"
+        },
+        {
+            "value": "plum",
+            "label": "Plum"
+        }
+    ],
+    "questions": [
+        "Short text",
+        "Long text",
+        "Single choice",
+        "Multiple choice"
+    ]
+}

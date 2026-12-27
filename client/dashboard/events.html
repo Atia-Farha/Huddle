@@ -10,17 +10,36 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="../css/main.css" />
 </head>
 
-<body data-page="my-events">
+<body data-page="events">
     <main id="main" class="section">
-        <div class="container stack-md">
-            <div class="row-between">
-                <h2>My Events</h2>
-                <a href="event-form.html" class="btn btn-primary">Create Event</a>
+        <div class="container stack medium">
+            <div class="toolbar">
+                <div class="stack tiny">
+                    <h2>My Events</h2>
+                    <p class="muted">Manage your upcoming, ongoing, ended, and cancelled events.</p>
+                </div>
+                <a href="event-form.html" class="button primary">
+                    <i class="fa-solid fa-plus"></i> Create Event
+                </a>
             </div>
-            <div class="table-wrap">
+
+            <div class="panel tight stack small">
+                <div class="row gap medium">
+                    <div class="search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="events-search" class="input" type="search"
+                            placeholder="Search by title or category..." />
+                    </div>
+                    <select id="events-format" class="select compact"></select>
+                </div>
+                <div id="status-pills" class="pills"></div>
+            </div>
+
+            <div class="table">
                 <table>
                     <thead>
                         <tr>
@@ -28,18 +47,18 @@
                             <th>Date</th>
                             <th>Status</th>
                             <th>Visibility</th>
-                            <th class="num">Registrations</th>
+                            <th class="right">Registrations</th>
                             <th>Availability</th>
-                            <th class="num">Actions</th>
+                            <th class="right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="events-tbody"></tbody>
+                    <tbody id="events"></tbody>
                 </table>
             </div>
         </div>
     </main>
-    <script src="../js/core.js"></script>
-    <script src="../js/dashboard.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../data/sample.js"></script>
 </body>
 
 </html>
